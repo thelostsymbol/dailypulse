@@ -1,0 +1,14 @@
+{
+  "name": "dailypulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily Pulse - personal Reels-style news & research feed (PWA)",
+  "scripts": {
+    "build-feed": "node scripts/build-feed.mjs",
+    "test": "node test/test-parse.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.4.1"
+  }
+}

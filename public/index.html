@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Daily Pulse</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Pulse">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="feed" class="feed" aria-live="polite"></main>
+
+<div class="top">
+  <header class="appbar">
+    <div class="brand"><span class="dot"></span>Pulse</div>
+    <div class="status" id="status"></div>
+    <button class="iconbtn" id="btnRefresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+    <button class="iconbtn" id="btnMenu" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </header>
+  <nav class="chips" id="chips"></nav>
+</div>
+
+<div class="prog" id="prog"><span></span></div>
+<button id="newPill" class="newpill" hidden>↑ New stories</button>
+<div id="toast" class="toast" hidden></div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <article class="sheet-body" id="sheetBody"></article>
+</div>
+
+<div id="settings" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <section class="sheet-body settings">
+    <div class="grab"></div>
+    <h2>Settings</h2>
+    <div class="group">
+      <div class="row"><span>Sheet theme</span>
+        <div class="seg" id="themeSeg"><button data-v="dark">Dark</button><button data-v="light">Light</button><button data-v="auto">Auto</button></div></div>
+      <div class="row"><span>Show already-seen stories</span><label class="switch"><input type="checkbox" id="optSeen"><i></i></label></div>
+      <div class="row"><span>Multi-source stories first</span><label class="switch"><input type="checkbox" id="optVerifiedFirst"><i></i></label></div>
+    </div>
+    <div class="group"><div class="stats" id="stats"></div></div>
+    <div class="group">
+      <button class="lbtn" id="btnClearSeen">Reset “seen” marks</button>
+      <button class="lbtn danger" id="btnWipe">Delete all offline data</button>
+    </div>
+    <p class="foot">Stories stay on this phone for 30 days, then delete automatically. Saved stories are kept until you unsave them.</p>
+  </section>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
